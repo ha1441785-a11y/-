@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قائمة طلبات المطعم</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f4; padding: 20px; }
+        .container { max-width: 500px; margin: auto; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1, h2 { text-align: center; color: #d35400; }
+        .table-info { background: #e8f6f3; padding: 10px; border-radius: 8px; text-align: center; margin-bottom: 20px; font-weight: bold; }
+        .menu-item { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #eee; }
+        .price { color: #27ae60; font-weight: bold; }
+        .btn-add { background: #d35400; color: white; border: none; padding: 5px 15px; border-radius: 5px; cursor: pointer; }
+        .cart { margin-top: 30px; border-top: 2px solid #d35400; padding-top: 10px; }
+        .btn-order { background: #27ae60; color: white; border: none; width: 100%; padding: 15px; font-size: 18px; border-radius: 10px; margin-top: 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🍕 مطعم النخبة</h1>
+    
+    <div class="table-info" id="tableDisplay">رقم الطاولة: جاري التعرف...</div>
+
+    <h2>القائمة (المنيو)</h2>
+    <div id="menu">
+        <div class="menu-item">
+            <span>شاورما دجاج</span>
+            <div>
+                <span class="price">15 ريال</span>
+                <button class="btn-add" onclick="addToCart('شاورما دجاج', 15)">أضف +</button>
+            </div>
+        </div>
+        <div class="menu-item">
+            <span>بيتزا خضار</span>
+            <div>
+                <span class="price">30 ريال</span>
+                <button class="btn-add" onclick="addToCart('بيتزا خضار', 30)">أضف +</button>
+            </div>
+        </div>
+        <div class="menu-item">
+            <span>عصير برتقال</span>
+            <div>
+                <span class="price">10 ريال</span>
+                <button class="btn-add" onclick="addToCart('عصير برتقال', 10)">أضف +</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="cart">
+        <h3>طلباتك:</h3>
+        <ul id="cartItems"></ul>
+        <p><strong>الإجمالي: <span id="totalPrice">0</span> ريال</strong></p>
+        <button class="btn-order" onclick="sendOrder()">إرسال الطلب للمطبخ</button>
+    </div>
+</div>
+
+<script>
+    // الحصول على رقم الطاولة من رابط الموقع (الباركود)
+    const urlParams = new URLSearchParams(window.location.search);
+    const tableNum = urlParams.get('table') || "غير محددة";
+    document.getElementById('tableDisplay').innerText = "رقم الطاولة: " + tableNum;
+
+    let cart = [];
+    let total = 0;
+
+    function addToCart(name, price) {
+        cart.push(name);
+        total += price;
+        updateCartUI();
+    }
+
+    function updateCartUI() {
+        const list = document.getElementById('cartItems');
+        list.innerHTML = cart.map(item => `<li>${item}</li>`).join('');
+        document.getElementById('totalPrice').innerText = total;
+    }
+
+    function sendOrder() {
+        if(cart.length === 0) return alert("سلتك فارغة!");
+        
+        // هنا يتم إرسال الطلب (يمكن ربطها بالواتساب أو قاعدة بيانات)
+        const message = `طلب جديد من طاولة ${tableNum}: \n${cart.join(', ')} \nالإجمالي: ${total} ريال`;
+        alert("تم إرسال طلبك بنجاح! \n" + message);
+        
+        // لتسهيل الأمر لك، يمكن فتح واتساب المطعم تلقائياً بالطلب:
+        // window.open(`https://wa.me/9665XXXXXXXX?text=${encodeURIComponent(message)}`);
+    }
+</script>
+
+</body>
+</html>
